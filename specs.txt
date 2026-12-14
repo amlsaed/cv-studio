@@ -1,0 +1,33 @@
+CV STUDIO PRODUCT SPECIFICATION
+===============================
+
+Status: reconstructed approved product requirements. This file is a compact index; detailed decisions live in docs/.
+
+VISION
+CV Studio is a production-quality, responsive, AI-powered CV Maker for creating, editing, improving, previewing, and exporting professional CVs. It is not a general career platform. The non-AI CV Maker must remain independently usable.
+
+APPROVED STACK
+Next.js App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, Lucide React, Zustand, React Hook Form, Zod, @react-pdf/renderer, Bun, localStorage, Vitest or an explicitly approved compatible unit test framework, and Playwright.
+
+MVP
+- Landing page with a professional introduction and create action.
+- Builder with desktop sidebar, editor, live preview, and mobile Edit, Preview, and Templates tabs.
+- Editable document name, save status, template selection, customization controls, and PDF download.
+- Eight sections: Personal Details, Professional Summary, Work Experience, Education, Skills, Projects, Certifications, and Languages.
+- Repeatable sections provide stable IDs, CRUD, applicable reordering and visibility, validation, and destructive-action confirmation.
+- Realistic fictional Senior Software Engineer sample data.
+- A4 searchable/selectable PDF export using the same document component for preview and download.
+
+DATA AND STATE
+CVData contains candidate content. CVSettings contains template and customization. Editor UI state contains navigation and transient interactions. Use typed Zustand actions, React Hook Form, Zod, versioned localStorage envelopes, safe hydration, migrations, and confirmation before reset or replacement. Never overwrite saved data automatically.
+
+TEMPLATES
+Use a registry and common contract. Classic is the first complete, selectable template: single-column, ATS-friendly, searchable, and professionally typeset. Core features must not branch on individual template names.
+
+AI
+The first approved AI feature is a grounded Professional Summary Generator. It uses minimized, consented input, produces a suggestion, and changes CV state only after explicit acceptance. See docs/ai/ for the approved server architecture, privacy boundaries, provider abstraction, structured validation, and cost-protection requirements.
+
+OUT OF SCOPE WITHOUT APPROVAL
+Additional AI features, streaming, embeddings, vector databases, RAG, tool calling, agents, MCP, authentication, candidate-profile storage, and a separate NestJS backend.
+
+Unresolved field definitions and operational limits remain listed in docs/decisions.md and docs/ai/architectural-decisions.md.
